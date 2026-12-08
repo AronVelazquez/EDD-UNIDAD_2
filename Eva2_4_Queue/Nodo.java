@@ -5,18 +5,14 @@ public class Nodo {
         
     }
         public static class Nodos {
-        //Dos atributos
-        //int valor;
         private int valor; 
-        //Referencia al siguiente nodo
         private Nodos siguiente;
-        //constructores
         private Nodos anterior;
         public Nodos(){
-            this.siguiente = null; //Esto es muy importante, MARCA EL FINAL DE LA LISTA
+            this.siguiente = null; 
             this.anterior = null;
         }
-        public Nodos(int valor){// Poner el valor a guardar, al momento de crear el nodo
+        public Nodos(int valor){
             this.valor = valor;
             this.siguiente = null;
             this.anterior = null;
