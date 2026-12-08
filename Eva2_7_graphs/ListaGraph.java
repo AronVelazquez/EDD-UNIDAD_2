@@ -15,7 +15,6 @@ public class ListaGraph {
         }
         return cont;
     }
-    //longitud o(1)
     public int longitud2(){
        return this.longitud();
     }
@@ -27,15 +26,11 @@ public class ListaGraph {
 
         }
      public void agregar(int valor){
-        Nodos nuevo = new Nodos(valor);//creamos nodo para el valor a insertar
-        //y luego ??
-        if (inicio == null){ //lista vacia?
+        Nodos nuevo = new Nodos(valor);
+        if (inicio == null){ 
             inicio = nuevo;
             fin = nuevo;
         } else{
-            /*Nodos   temp = inicio;
-            while (temp.getSiguiente() != null) { 
-                temp = temp.getSiguiente();*/ // ya no necesitamos recorrer la lista, ya tenemos el fin
             fin.setSiguiente(nuevo);
             nuevo.setAnterior(fin);
             fin = nuevo;
