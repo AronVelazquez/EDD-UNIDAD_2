@@ -11,24 +11,18 @@ public class ListaDoble {
         fin = null;
     }
     public void agregar(int valor){
-        Nodos nuevo = new Nodos(valor);//creamos nodo para el valor a insertar
-        //y luego ??
-        if (inicio == null){ //lista vacia?
+        Nodos nuevo = new Nodos(valor);
+        if (inicio == null){ 
             inicio = nuevo;
             fin = nuevo;
         } else{
-            /*Nodos   temp = inicio;
-            while (temp.getSiguiente() != null) { 
-                temp = temp.getSiguiente();*/ // ya no necesitamos recorrer la lista, ya tenemos el fin
             fin.setSiguiente(nuevo);
             nuevo.setAnterior(fin);
             fin = nuevo;
         }
     }
     public int valorEn(int posicion ) {
-        //excepción
-        //validar posicion 
-        posicion = posicion - 1; // Ajustar la posición para que sea cero-indexada
+        posicion = posicion - 1; 
         if (posicion < -1 || posicion >= longitud()) {
             throw new IndexOutOfBoundsException("Posición inválida: " + (posicion + 1));
         }
@@ -68,7 +62,6 @@ public class ListaDoble {
         }
         return cont;
     }
-    //longitud o(1)
     public int longitud2(){
        return this.longitud();
     }
@@ -83,7 +76,6 @@ public class ListaDoble {
         inicio = null;
         fin = null;
     }
-    //Insertar en 
     public void InsertarEn(int posicion, int valor){
         if (posicion < 0 || posicion > this.longitud()) {
             System.out.println("Posición inválida");
@@ -116,7 +108,6 @@ public class ListaDoble {
         }
 
     }
-    //Eliminar en
     public void EliminarEn(int posicion){
         if (posicion < 0 || posicion >= this.longitud()) {
             System.out.println("Posición inválida");
