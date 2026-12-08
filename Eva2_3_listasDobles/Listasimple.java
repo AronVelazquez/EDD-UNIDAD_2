@@ -86,7 +86,7 @@ public int encontrarValor(int valor) {
         temp = temp.getSiguiente();
         posicion++;
     }
-    System.out.println("Valor " + valor + " no encontrado en la lista"); // Valor no encontrado
+    System.out.println("Valor " + valor + " no encontrado en la lista"); 
     return -1; 
 }
 
