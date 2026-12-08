@@ -10,13 +10,10 @@ public class main {
         System.out.println("");
     }
     public static void imprimirRecu(int numero) {
-        //Resuelve una parte del problema
         System.out.print(numero + "-");
-        //Se llama a si mismo
         if(numero > 1){ 
         imprimirRecu(numero-1);
         }
-        //Detener la recursividad
         
     }
 }
