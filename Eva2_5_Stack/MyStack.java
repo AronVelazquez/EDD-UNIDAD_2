@@ -10,15 +10,11 @@ public class MyStack{
         fin = null;
     }
     public void agregar(int valor){
-        Nodos nuevo = new Nodos(valor);//creamos nodo para el valor a insertar
-        //y luego ??
-        if (inicio == null){ //lista vacia?
+        Nodos nuevo = new Nodos(valor);
+        if (inicio == null){ 
             inicio = nuevo;
             fin = nuevo;
         } else{
-            /*Nodos   temp = inicio;
-            while (temp.getSiguiente() != null) { 
-                temp = temp.getSiguiente();*/ // ya no necesitamos recorrer la lista, ya tenemos el fin
             fin.setSiguiente(nuevo);
             nuevo.setAnterior(fin);
             fin = nuevo;
@@ -54,7 +50,6 @@ public class MyStack{
         }
         return cont;
     }
-    //longitud o(1)
     public int longitud2(){
        return this.longitud();
     }
@@ -69,7 +64,6 @@ public class MyStack{
         inicio = null;
         fin = null;
         }
-        //Insertar en 
         public void InsertarEn(int posicion, int valor){
             if (posicion < 0 || posicion > this.longitud()) {
                 System.out.println("Posición inválida");
@@ -102,7 +96,6 @@ public class MyStack{
             }
 
         }
-        //Eliminar en
         public void EliminarEn(int posicion){
             if (posicion < 0 || posicion >= this.longitud()) {
                 System.out.println("Posición inválida");
@@ -126,9 +119,7 @@ public class MyStack{
             }
         }
         public int valorEn(int posicion ) {
-            //excepción
-            //validar posicion 
-            posicion = posicion - 1; // Ajustar la posición para que sea cero-indexada
+            posicion = posicion - 1; 
             if (posicion < -1 || posicion >= longitud()) {
                 throw new IndexOutOfBoundsException("Posición inválida: " + (posicion + 1));
             }
@@ -139,15 +130,14 @@ public class MyStack{
             return temp.getValor();
         }
         public void borrarEn(int posicion){
-            //primero validamos la posicion
             if (posicion <0 || posicion >= longitud()){
                 throw new IndexOutOfBoundsException("Posición inválida: " + posicion);
             } else if (posicion == 0) { 
                 inicio = inicio.getSiguiente();
-                if (inicio == null) { // Si la lista queda vacía, actualizar fin
+                if (inicio == null) { 
                     fin = null;
                 } else {
-                    inicio.setAnterior(null); // el nuevo primero ya no tiene anterior
+                    inicio.setAnterior(null); 
                 }
             } else {
                 Nodos temp = inicio;
@@ -156,37 +146,33 @@ public class MyStack{
                 }
                 temp.setSiguiente(temp.getSiguiente().getSiguiente());
                 
-                if (temp.getSiguiente() == null) { // Si se borró el último nodo, actualizar fin
+                if (temp.getSiguiente() == null) { 
                     fin = temp;
                 } else {
-                    temp.getSiguiente().setAnterior(temp); // reconectar el anterior
+                    temp.getSiguiente().setAnterior(temp); 
                 }
             }
         }   
-        //Esto es para stack (LIFO): se agrega y se saca por el mismo extremo (el fin = tope)
-        //Public void push Agrega un valor en el tope
         public void push (int valor){
             agregar (valor);
         }
-        //public int peek Lee el valor del tope (último nodo) sin eliminarlo
         public int peek (){
             if (fin == null) {
                 throw new java.util.EmptyStackException();
             }
             return fin.getValor();
         }
-        //public int pop Elimina el tope (último nodo) y regresa su valor
         public int pop () {
             if (fin == null) {
                 throw new java.util.EmptyStackException();
             }
-            int valor = fin.getValor(); // Obtener el valor del tope
-            fin = fin.getAnterior();    // El tope ahora es el nodo anterior
-            if (fin == null) {          // Si la pila queda vacía, actualizar inicio
+            int valor = fin.getValor(); 
+            fin = fin.getAnterior();    
+            if (fin == null) {          
                 inicio = null;
             } else {
-                fin.setSiguiente(null); // Cortar el enlace al nodo eliminado
+                fin.setSiguiente(null); 
             }
-            return valor; // Devolver el valor eliminado
+            return valor; 
         }
 }
